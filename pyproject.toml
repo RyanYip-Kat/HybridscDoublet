@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hybridscdoublet"
+version = "0.1.0"
+description = "Hybrid doublet detection for scRNA-seq (Scrublet/scDblFinder/DoubletFinder-inspired), low-memory, near-linear in cell count"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "HybridscDoublet Developers" }]
+keywords = ["single-cell", "scRNA-seq", "doublet-detection", "bioinformatics"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Intended Audience :: Science/Research",
+]
+dependencies = [
+    "scanpy>=1.10",
+    "anndata>=0.10",
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "pandas>=2.1",
+    "scikit-learn>=1.4",
+    "pynndescent>=0.5",
+    "numba>=0.59",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5"]
+benchmark = ["scrublet>=0.2", "doubletdetection>=0.4", "pydoubletfinder>=0.1"]
+
+[project.scripts]
+hybridscdoublet = "hybridscdoublet.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["hybridscdoublet"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q --cov=hybridscdoublet --cov-report=term-missing"

@@ -1,0 +1,3 @@
+{
+  "tests/test_simulate.py::test_pca_doublets_homotypic_filter_removes_close_pairs": true
+}
